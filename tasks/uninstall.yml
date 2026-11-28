@@ -43,6 +43,7 @@
               {{ oxitraffic_container_network }}
           register: oxitraffic_network_deletion_result
           changed_when: oxitraffic_container_network in oxitraffic_network_deletion_result.stdout
+          failed_when: oxitraffic_network_deletion_result.rc != 0 and 'not found' not in oxitraffic_network_deletion_result.stderr
 
     - name: Ensure OxiTraffic path does not exist
       ansible.builtin.file:
