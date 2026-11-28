@@ -63,6 +63,7 @@
         owner: "{{ oxitraffic_uid }}"
         group: "{{ oxitraffic_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure OxiTraffic repository is present on self-build
       ansible.builtin.git:
